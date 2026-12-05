@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="Barbería Filo: cortes precisos, buen estilo y atención personalizada.">
+  <title>Barbería Filo | Estilo con carácter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <a class="brand" href="#inicio" aria-label="Barbería Filo, inicio">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>BARBERÍA <strong>FILO</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#citas">Citas</a>
+      <a href="#tienda">Tienda</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> TRADICIÓN Y ESTILO</p>
+        <h1>Un buen corte<br>lo cambia <em>todo.</em></h1>
+        <p class="hero-copy">Cortes precisos, buen ambiente y un estilo que habla por ti.</p>
+        <a class="button button-gold" href="#citas">Agendar cita <span aria-hidden="true">→</span></a>
+        <p class="hero-note">BARBERÍA DE BARRIO · ESTILO SIN COMPROMISOS</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-ring"></div>
+        <div class="portrait">
+          <div class="portrait-hair"></div>
+          <div class="portrait-head"></div>
+          <div class="portrait-beard"></div>
+          <div class="portrait-neck"></div>
+          <div class="portrait-shirt"></div>
+        </div>
+        <span class="art-label">FILO<br><small>EST. 2012</small></span>
+        <span class="art-caption">EL DETALLE HACE AL ESTILO</span>
+      </div>
+    </section>
+
+    <section class="section packages-section" id="paquetes">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> NUESTROS SERVICIOS</p>
+          <h2>Encuentra tu <em>estilo.</em></h2>
+        </div>
+        <p class="section-intro">Desde un corte clásico hasta una experiencia completa. Elige lo que va contigo.</p>
+      </div>
+      <div class="package-grid" id="lista-paquetes"></div>
+    </section>
+
+    <section class="booking-section" id="citas">
+      <div class="booking-copy">
+        <p class="eyebrow"><span></span> RESERVA TU MOMENTO</p>
+        <h2>La silla está<br>lista <em>para ti.</em></h2>
+        <p>Cuéntanos qué necesitas y cuándo te viene bien. Nos encargamos del resto.</p>
+        <div class="booking-promise">
+          <span aria-hidden="true">✳</span>
+          <p>Atención personalizada<br><small>Sin prisas. Solo buen trabajo.</small></p>
+        </div>
+      </div>
+      <div class="booking-card">
+        <h3>Agenda tu cita</h3>
+        <p class="form-intro">Déjanos tus datos para reservar.</p>
+        <form id="form-cita">
+          <div class="form-grid">
+            <label class="field field-full">Nombre
+              <input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre completo" required>
+            </label>
+            <label class="field">Teléfono
+              <input type="tel" name="telefono" autocomplete="tel" placeholder="Tu número" required>
+            </label>
+            <label class="field">Paquete
+              <select id="select-paquete" name="paquete" required>
+                <option value="" selected disabled>Selecciona un paquete</option>
+              </select>
+            </label>
+            <label class="field">Fecha
+              <input type="date" name="fecha" required>
+            </label>
+            <label class="field">Hora
+              <input type="time" name="hora" required>
+            </label>
+          </div>
+          <button class="button button-gold submit-button" type="submit">Agendar <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="appointment-total" id="total-cita" aria-live="polite"></p>
+        <div class="appointments">
+          <h4>Tus citas agendadas</h4>
+          <ul class="appointment-list" id="lista-citas" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="tienda">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> CUIDADO PERSONAL</p>
+          <h2>El estilo sigue <em>en casa.</em></h2>
+        </div>
+        <p class="section-intro">Los productos que usamos en la barbería, para que tu estilo no se tome días libres.</p>
+      </div>
+      <div class="shop-layout">
+        <div class="shop-main">
+          <div class="product-grid" id="lista-productos"></div>
+          <details class="product-admin">
+            <summary>Agregar un producto</summary>
+            <form class="product-form" id="form-producto">
+              <label class="field">Nombre
+                <input type="text" name="nombre" placeholder="Nombre del producto" required>
+              </label>
+              <label class="field">Categoría
+                <select name="categoria" required>
+                  <option value="Cera">Cera</option>
+                  <option value="Gel">Gel</option>
+                  <option value="Shampoo">Shampoo</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </label>
+              <label class="field">Precio
+                <input type="number" name="precio" min="0.01" step="0.01" placeholder="0.00" required>
+              </label>
+              <button class="button button-outline" type="submit">Agregar producto</button>
+            </form>
+          </details>
+        </div>
+        <aside class="cart-card" id="carrito">
+          <div class="cart-heading">
+            <span class="cart-icon" aria-hidden="true">＋</span>
+            <h3>Tu carrito</h3>
+          </div>
+          <ul class="cart-list" id="lista-carrito"></ul>
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="total-carrito">$0.00</strong>
+          </div>
+          <button class="button button-gold cart-pay" id="btn-pagar" type="button">Pagar ahora <span aria-hidden="true">→</span></button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <a class="brand footer-brand" href="#inicio">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>BARBERÍA <strong>FILO</strong></span>
+    </a>
+    <div class="footer-info">
+      <div><span class="footer-label">DIRECCIÓN</span><p>Av. del Estilo 128, Centro</p></div>
+      <div><span class="footer-label">HORARIO</span><p>Mar–Sáb · 10:00–20:00</p></div>
+      <p class="copyright">© 2026 Barbería Filo</p>
+    </div>
+  </footer>
+</body>
+</html>
