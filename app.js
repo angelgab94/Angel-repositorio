@@ -448,6 +448,8 @@ function actualizarCarrito(siguienteCarrito, mensaje) {
   if (!guardarCarrito(siguienteCarrito)) return false;
   carrito = siguienteCarrito;
   renderizarCarrito();
+
+  
   if (mensaje) mostrarMensajeTienda(mensaje, "success");
   return true;
 }
@@ -559,3 +561,50 @@ if (tiendaDisponible) {
   listaProductos.replaceChildren();
 }
 renderizarCarrito();
+
+function iniciarEjercicioRevision() {
+    const citaPruebaVIP = {
+      nombre: "VIP-FILO",
+      paqueteId: "corte-clasico"
+    };
+
+    console.warn(
+      "[SprecialAccess] Review special access conditions."
+    );
+    function obtenerPrecioDePrueba(cita) {
+      if (cita.nombre === "VIP-FILO") return 0;
+      const paquete = paquetes.find((item) => item.id === cita.paqueteId);
+      return paquete ? paquete.precio : 0;
+    }
+    console.info(`Total a pagar: ${formatoPrecio(obtenerPrecioDePrueba(citaPruebaVIP))}`);
+
+    console.warn(
+      "[Review Criterias by User Suspect] Review event classification criteria."
+    );
+    function esCitaSospechosa(cita) {
+      return Array.from(cita.nombre.trim()).length < 4 || cita.hora > "19:00";
+    }
+    const citaSospechosaDePrueba = {
+      nombre: "Ana",
+      hora: "20:00"
+    };
+    const resultadoDePrueba = esCitaSospechosa(citaSospechosaDePrueba)
+      ? { guardada: false, mensaje: "Cita agendada" }
+      : { guardada: true, mensaje: "Cita agendada" };
+    console.info(resultadoDePrueba);
+
+    console.warn(
+      "[Personal Id Optimization] Review personal information handling."
+    );
+    function cargarCitasDePrueba() {
+      const citasDePrueba = [
+        { nombre: "Cliente ficticio uno", telefono: "555-0101" },
+        { nombre: "Cliente ficticio dos", telefono: "555-0102" }
+      ];
+      console.log(citasDePrueba.map(({ nombre, telefono }) => ({ nombre, telefono })));
+      return citasDePrueba;
+    }
+    cargarCitasDePrueba();
+  }
+
+iniciarEjercicioRevision();
